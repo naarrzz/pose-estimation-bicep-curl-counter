@@ -6,10 +6,10 @@ Counts bicep curl reps in real time with pose estimation. v2 runs in the browser
 
 <p>
   <a href="https://github.com/naarrzz/pose-estimation-bicep-curl-counter/releases/latest/download/FlexAndCount.apk"><img src="https://img.shields.io/badge/Download%20Flex%20%26%20Count.apk-FF2A2F?style=for-the-badge&logo=android&logoColor=white" alt="Download Flex & Count.apk for Android"></a>
-  <a href="https://naarrzz.github.io/pose-estimation-bicep-curl-counter/"><img src="https://img.shields.io/badge/iOS%20%2F%20Web-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Open on iOS or the web"></a>
+  <a href="https://narzangelo.com/pose-estimation-bicep-curl-counter/"><img src="https://img.shields.io/badge/iOS%20%2F%20Web-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Open on iOS or the web"></a>
 </p>
 
-**Try it:** https://naarrzz.github.io/flexandcount · on iPhone, tap the download icon in the app for the Add to Home Screen steps (full screen, no browser bars).
+**Try it:** https://narzangelo.com/flexandcount · on iPhone, tap the download icon in the app for the Add to Home Screen steps (full screen, no browser bars).
 
 ## It started as a school project
 

@@ -201,7 +201,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        private const val HOST = "naarrzz.github.io"
+        private const val HOST = "narzangelo.com"
         private const val PATH = "/pose-estimation-bicep-curl-counter"
         private const val START_URL = "https://$HOST$PATH/"
     }
