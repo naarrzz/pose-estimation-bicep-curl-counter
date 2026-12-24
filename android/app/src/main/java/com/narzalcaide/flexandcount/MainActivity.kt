@@ -18,6 +18,7 @@ import android.webkit.PermissionRequest
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
@@ -33,6 +34,13 @@ import androidx.core.view.WindowInsetsControllerCompat
 // every web update shows up here without a new APK.
 class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
+    private var dropHistory = false
+    private val move by lazy {
+        AddressMove(this) {
+            dropHistory = true   // Back shouldn't land on the empty pages
+            web.loadUrl(START_URL)
+        }
+    }
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private var pendingCamera: PermissionRequest? = null
 
@@ -85,7 +93,8 @@ class MainActivity : ComponentActivity() {
         web.webChromeClient = Chrome()
         onBackPressedDispatcher.addCallback(this, back)
 
-        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(START_URL)
+        if (move.needed()) move.start(web)
+        else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(START_URL)
 
         // Ask for the camera up front, so the first tap on "Turn on camera" works straight away
         // (asking in the middle of the page's camera request left it hanging on first run).
@@ -152,6 +161,15 @@ class MainActivity : ComponentActivity() {
     }
 
     private inner class Client : WebViewClient() {
+        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+            if (request.isForMainFrame) move.answer(request.url.toString()) else null
+
+        override fun onPageFinished(view: WebView, url: String?) {
+            if (move.finished(view, url) || !dropHistory) return
+            dropHistory = false
+            view.clearHistory()
+        }
+
         // Stay in the app for Flex & Count pages; open anything else (GitHub, etc.) in the browser.
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val url = request.url
